@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="一个可直接在浏览器中游玩的动态迷宫网页游戏，迷宫会定时重构，出口也会同步变化。">
+  <meta name="theme-color" content="#c45b34">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="动态迷宫逃脱">
+  <meta property="og:description" content="随机生成迷宫、动态重构地图、变化出口位置，打开网页即可开始挑战。">
+  <meta property="og:image" content="assets/icons/og-card.svg">
+  <meta property="og:locale" content="zh_CN">
+  <title>&#x52A8;&#x6001;&#x8FF7;&#x5BAB;&#x9003;&#x8131;</title>
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
+  <link rel="apple-touch-icon" href="assets/icons/icon-192.svg">
+  <link rel="manifest" href="site.webmanifest">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="site-shell">
+    <section class="site-banner" aria-label="站点介绍">
+      <div class="site-badge">Web Game</div>
+      <div class="site-copy">
+        <p class="site-kicker">&#x53EF;&#x53D1;&#x5E03;&#x9759;&#x6001;&#x7F51;&#x9875;</p>
+        <h1 class="site-title">&#x4E00;&#x4E2A;&#x6253;&#x5F00;&#x94FE;&#x63A5;&#x5C31;&#x80FD;&#x73A9;&#x7684;&#x8FF7;&#x5BAB;&#x7AD9;&#x70B9;</h1>
+        <p class="site-description">
+          &#x8FD9;&#x662F;&#x4E00;&#x4E2A;&#x7EAF;&#x524D;&#x7AEF;&#x6E38;&#x620F;&#x9879;&#x76EE;&#xFF0C;&#x53EF;&#x4EE5;&#x76F4;&#x63A5;&#x90E8;&#x7F72;&#x5230;
+          GitHub Pages&#x3001;Netlify &#x6216; Vercel &#x7B49;&#x9759;&#x6001;&#x6258;&#x7BA1;&#x5E73;&#x53F0;&#x3002;
+        </p>
+      </div>
+    </section>
+
+    <section class="app-shell">
+    <section class="hero-panel">
+      <p class="eyebrow">Dynamic Maze</p>
+      <h2 class="game-title">&#x52A8;&#x6001;&#x8FF7;&#x5BAB;&#x9003;&#x8131;</h2>
+      <p class="intro">
+        &#x6BCF;&#x6B21;&#x5F00;&#x59CB;&#x90FD;&#x4F1A;&#x751F;&#x6210;&#x4E00;&#x4E2A;&#x65B0;&#x7684;&#x53EF;&#x89E3;&#x8FF7;&#x5BAB;&#x3002;
+        &#x4F7F;&#x7528;&#x65B9;&#x5411;&#x952E;&#x6216; WASD &#x79FB;&#x52A8;&#xFF0C;&#x8FF7;&#x5BAB;&#x6BCF; 15 &#x79D2;
+        &#x4F1A;&#x53D1;&#x751F;&#x660E;&#x663E;&#x91CD;&#x6784;&#xFF0C;&#x800C;&#x4E14;&#x51FA;&#x53E3;&#x4F1A;&#x540C;&#x6B65;
+        &#x6362;&#x4F4D;&#x3002;&#x7CFB;&#x7EDF;&#x4F1A;&#x59CB;&#x7EC8;&#x4FDD;&#x8BC1;&#x4ECE;&#x4F60;&#x5F53;&#x524D;&#x4F4D;&#x7F6E;
+        &#x4ECD;&#x80FD;&#x627E;&#x5230;&#x901A;&#x5F80;&#x65B0;&#x51FA;&#x53E3;&#x7684;&#x8DEF;&#x7EBF;&#x3002;
+      </p>
+
+      <div class="controls">
+        <button id="startBtn" class="primary">&#x5F00;&#x59CB;&#x6E38;&#x620F;</button>
+        <button id="pauseBtn">&#x6682;&#x505C;&#x6E38;&#x620F;</button>
+        <button id="endBtn" class="danger">&#x7ED3;&#x675F;&#x6E38;&#x620F;</button>
+      </div>
+
+      <div class="status-grid">
+        <article>
+          <span>&#x6E38;&#x620F;&#x72B6;&#x6001;</span>
+          <strong id="gameStatus">&#x672A;&#x5F00;&#x59CB;</strong>
+        </article>
+        <article>
+          <span>&#x6E38;&#x620F;&#x65F6;&#x95F4;</span>
+          <strong id="gameTimer">00:00</strong>
+        </article>
+        <article>
+          <span>&#x5730;&#x56FE;&#x53D8;&#x5316;</span>
+          <strong id="mutationTimer">15 &#x79D2;&#x540E;</strong>
+        </article>
+        <article>
+          <span>&#x6B65;&#x6570;&#x7EDF;&#x8BA1;</span>
+          <strong id="stepCount">0</strong>
+        </article>
+      </div>
+
+      <div class="legend">
+        <span><i class="cell wall"></i> &#x5899;&#x4F53;</span>
+        <span><i class="cell floor"></i> &#x901A;&#x8DEF;</span>
+        <span><i class="cell player"></i> &#x73A9;&#x5BB6;</span>
+        <span><i class="cell exit"></i> &#x51FA;&#x53E3;</span>
+      </div>
+
+      <div class="info-card">
+        <p class="label">&#x64CD;&#x4F5C;&#x65B9;&#x5F0F;</p>
+        <p class="info-text">&#x65B9;&#x5411;&#x952E; / WASD &#x79FB;&#x52A8;&#xFF0C;&#x7A7A;&#x683C;&#x952E;&#x53EF;&#x6682;&#x505C;&#x6216;&#x7EE7;&#x7EED;</p>
+      </div>
+
+      <div class="info-card">
+        <p class="label">&#x53D1;&#x5E03;&#x63D0;&#x793A;</p>
+        <p class="info-text">&#x5F53;&#x524D;&#x7248;&#x672C;&#x4E3A;&#x7EAF;&#x9759;&#x6001;&#x9875;&#x9762;&#xFF0C;&#x9002;&#x5408;&#x76F4;&#x63A5;&#x90E8;&#x7F72;&#x5230;&#x516C;&#x7F51;&#x3002;</p>
+      </div>
+    </section>
+
+    <section class="board-panel">
+      <div class="board-head">
+        <div>
+          <p class="label">&#x5F53;&#x524D;&#x63D0;&#x793A;</p>
+          <h2 id="message">&#x70B9;&#x51FB;&#x201C;&#x5F00;&#x59CB;&#x6E38;&#x620F;&#x201D;&#x751F;&#x6210;&#x8FF7;&#x5BAB;</h2>
+        </div>
+      </div>
+      <div id="maze" class="maze" aria-label="&#x8FF7;&#x5BAB;&#x6E38;&#x620F;&#x533A;&#x57DF;"></div>
+    </section>
+    </section>
+
+    <footer class="site-footer">
+      <p>&#x52A8;&#x6001;&#x8FF7;&#x5BAB;&#x9003;&#x8131; | Static Web Edition</p>
+      <p>&#x9002;&#x5408;&#x90E8;&#x7F72;&#x5230;&#x9759;&#x6001;&#x7F51;&#x7AD9;&#x5E73;&#x53F0;&#xFF0C;&#x8BA9;&#x4ED6;&#x4EBA;&#x901A;&#x8FC7;&#x7F51;&#x5740;&#x76F4;&#x63A5;&#x8BBF;&#x95EE;&#x3002;</p>
+    </footer>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

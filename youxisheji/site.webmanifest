@@ -1,0 +1,17 @@
+{
+  "name": "动态迷宫逃脱",
+  "short_name": "动态迷宫",
+  "description": "一个可直接在浏览器中游玩的动态迷宫网页游戏。",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f4efe6",
+  "theme_color": "#c45b34",
+  "icons": [
+    {
+      "src": "assets/icons/icon-192.svg",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

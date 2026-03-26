@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630">
+  <defs>
+    <linearGradient id="bg" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0%" stop-color="#efe6d7"/>
+      <stop offset="100%" stop-color="#ebe3d4"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <rect x="70" y="70" width="1060" height="490" rx="40" fill="#fffaf1" opacity="0.94"/>
+  <rect x="110" y="110" width="180" height="180" rx="32" fill="#2f4858"/>
+  <path d="M138 138h68v24h-20v22h56v-46h54v52h-26v-20h-22v44h64v84h-72v-28h24v-24h-24v52H138v-66h24v22h24v-56h-48v-84z" fill="#f6f1e8"/>
+  <circle cx="258" cy="258" r="18" fill="#5b8c5a"/>
+  <text x="340" y="220" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="68" font-weight="700" fill="#1f1a17">动态迷宫逃脱</text>
+  <text x="340" y="300" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="30" fill="#6f6258">随机生成迷宫，定时重构地图，出口同步换位</text>
+  <text x="340" y="350" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="30" fill="#6f6258">纯前端静态网页，部署到公网即可直接游玩</text>
+</svg>
